@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FORM/GROUND">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>FORM/GROUND — Layout B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/layout-b.css">
+</head>
+<body>
+
+<!-- Custom crosshair cursor -->
+<div class="cursor-cross" id="cursorCross"></div>
+
+<!-- ══════════════════════════════════════════════
+     NAVIGATION — fixed, z-index: 999
+══════════════════════════════════════════════ -->
+<nav class="nav nav--light" id="mainNav">
+  <a href="/" class="nav-logo">FORM <span class="plus">+</span> GROUND</a>
+  <button class="nav-menu">MENU <span class="plus">+</span></button>
+</nav>
+
+<!-- Single fixed wrapper — ONE lerped translateY drives all content -->
+<div class="scroll-wrapper" id="scrollWrapper">
+
+<!-- ══════════════════════════════════════════════
+     HERO — z-index: 1, pinned via JS counter-transform
+══════════════════════════════════════════════ -->
+<section class="hero" id="heroSection" data-nav-theme="dark">
+  <div class="hero-bg">
+    <img src="assets/img/Agency Artifact Images/TERRITORY/park/Shriners Hospital/Shriners_020_NilsTimm-1.jpg" alt="Shriners Hospital Campus">
+  </div>
+  <div class="hero-words">
+    <span class="hero-word hero-word--top">The</span>
+    <span class="hero-plus">+</span>
+    <span class="hero-word hero-word--bottom">Extraordinary</span>
+  </div>
+  <div class="hero-bottom">
+    <p class="hero-caption">A design partnership working across landscape, architecture, interior and events. We shape the spaces where people gather, move, work, and remember.</p>
+    <a href="#about" class="hero-cta">Explore Our Work <span>&rarr;</span></a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     ABOUT US — Covers hero (z-index: 2)
+     Full-width opaque bg, content centered via inner
+══════════════════════════════════════════════ -->
+<section class="about" id="about" data-nav-theme="light">
+  <div class="about-inner">
+    <div class="about-left reveal">
+      <div class="about-label">About Us</div>
+      <div class="about-image">
+        <img src="assets/img/Atelier Galileo Images/ATMOSPHERE/CAFE BOULUD/CAFE_BOULUD_BH_HD_02.jpg" alt="Cafe Boulud Interior">
+      </div>
+    </div>
+    <div class="about-right reveal">
+      <h2 class="about-heading">Where Spaces Breathe,<br>and Design Resonates</h2>
+      <p class="about-body">We are three studios working as one. From the park to the courtyard, from the courtyard to the room. Every scale at which a life unfolds. The built world is the sum of decisions. We make those decisions deliberately, with beauty and equity as non-negotiable parameters.</p>
+      <p class="about-body">From masterplans to objects, from cities to rooms — the conviction doesn't change. What changes is the answer.</p>
+      <a href="about/" class="about-link"><span>&rarr;</span> Meet Our Team</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     GALLERY MOSAIC — Covers About (z-index: 3)
+     250vh tall section with sticky inner (100vh)
+     6 images scatter from packed center → mosaic
+══════════════════════════════════════════════ -->
+<section class="gallery" id="gallerySection" data-nav-theme="light">
+  <div class="gallery-sticky">
+
+    <!-- Top row images -->
+    <div class="gallery-img gallery-img-1" data-scatter-x="480" data-scatter-y="300">
+      <img src="assets/img/Agency Artifact Images/TERRITORY/park/Garden of the Horizon/glendower2404-034.jpg" alt="Garden of the Horizon">
+    </div>
+    <div class="gallery-img gallery-img-2" data-scatter-x="120" data-scatter-y="310">
+      <img src="assets/img/Atelier Galileo Images/ATMOSPHERE/ROYAL FROMENTIN/Lobby_FINAL.jpg" alt="Royal Fromentin">
+    </div>
+    <div class="gallery-img gallery-img-3" data-scatter-x="-340" data-scatter-y="280">
+      <img src="assets/img/Agency Artifact Images/HABITAT/residential/Superbloom/superbloom_web_3.jpg" alt="Superbloom">
+    </div>
+
+    <!-- Center text (stays fixed, images scatter around it) -->
+    <div class="gallery-center-text">
+      <p>A Collection of Spaces<br>Transformed Through Our<br>Refined Design Approach.</p>
+    </div>
+
+    <!-- Bottom row images -->
+    <div class="gallery-img gallery-img-4" data-scatter-x="440" data-scatter-y="-280">
+      <img src="assets/img/Atelier Galileo Images/ATMOSPHERE/SUNSET VILLA/HIGH RES/Exterior.jpg" alt="Sunset Villa">
+    </div>
+    <div class="gallery-img gallery-img-5" data-scatter-x="-60" data-scatter-y="-310">
+      <img src="assets/img/Atelier Galileo Images/HABITAT/Z HOTEL/Aerial.jpg" alt="Z Hotel">
+    </div>
+    <div class="gallery-img gallery-img-6" data-scatter-x="-400" data-scatter-y="-260">
+      <img src="assets/img/Agency Artifact Images/ARTIFACT/experience/1 October Memorial/1OM_MODEL_06_IG.jpg" alt="1 October Memorial">
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FEATURED PROJECTS — Covers gallery (z-index: 4)
+     Stacked sticky panels with ascending z-index
+     Each project is 100vh, pins at top, next covers it
+══════════════════════════════════════════════ -->
+<section class="projects-section" id="projectsSection" data-nav-theme="dark">
+
+  <!-- Project 01 -->
+  <div class="project-sticky" style="z-index: 1;">
+    <img src="assets/img/Agency Artifact Images/TERRITORY/park/Shriners Hospital/Shriners_020_NilsTimm-1.jpg" alt="Shriners Hospital Campus" class="project-bg">
+    <div class="project-gradient"></div>
+    <div class="project-overlay">
+      <span class="project-number">01</span>
+      <a href="#" class="project-cta">
+        <span class="cta-icon">+</span>
+        <span class="cta-label">View Project</span>
+      </a>
+      <h2 class="project-title">Shriners<br>Hospital</h2>
+      <p class="project-desc">A civic landscape that reimagines the relationship between healing and public space in Los Angeles.</p>
+      <div class="project-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 02 -->
+  <div class="project-sticky" style="z-index: 2;">
+    <img src="assets/img/Agency Artifact Images/HABITAT/residential/Isla Intersections/aerial_new.jpg" alt="Isla Intersections" class="project-bg">
+    <div class="project-gradient"></div>
+    <div class="project-overlay">
+      <span class="project-number">02</span>
+      <a href="#" class="project-cta">
+        <span class="cta-icon">+</span>
+        <span class="cta-label">View Project</span>
+      </a>
+      <h2 class="project-title">Isla<br>Intersections</h2>
+      <p class="project-desc">Housing and landscape woven together at the intersection of community and infrastructure.</p>
+      <div class="project-dots">
+        <span class="dot"></span>
+        <span class="dot active"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 03 -->
+  <div class="project-sticky" style="z-index: 3;">
+    <img src="assets/img/Agency Artifact Images/HABITAT/residential/Superbloom/superbloom_web_3.jpg" alt="Superbloom / Lancaster" class="project-bg">
+    <div class="project-gradient"></div>
+    <div class="project-overlay">
+      <span class="project-number">03</span>
+      <a href="#" class="project-cta">
+        <span class="cta-icon">+</span>
+        <span class="cta-label">View Project</span>
+      </a>
+      <h2 class="project-title">Superbloom<br>Lancaster</h2>
+      <p class="project-desc">A 50-acre masterplan rooted in ecology, community, and the desert landscape of Lancaster.</p>
+      <div class="project-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot active"></span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════
+     WHAT WE DO / SERVICES — Covers projects (z-index: 5)
+══════════════════════════════════════════════ -->
+<section class="services" id="servicesSection" data-nav-theme="light">
+  <div class="services-inner">
+    <div class="services-header">
+      <h2 class="services-title reveal">What We Do</h2>
+      <p class="services-intro reveal">Four scales of work, from land to object. Each scale demands its own expertise, its own sensibility — but shares a single conviction.</p>
+    </div>
+
+    <div class="services-body">
+      <div class="services-list reveal-stagger">
+        <div class="service-item active" data-service="0">
+          <span class="num">01</span>
+          <span class="name">Territory</span>
+        </div>
+        <div class="service-item" data-service="1">
+          <span class="num">02</span>
+          <span class="name">Habitat</span>
+        </div>
+        <div class="service-item" data-service="2">
+          <span class="num">03</span>
+          <span class="name">Atmosphere</span>
+        </div>
+        <div class="service-item" data-service="3">
+          <span class="num">04</span>
+          <span class="name">Artifact</span>
+        </div>
+      </div>
+
+      <div class="services-images">
+        <!-- Territory images -->
+        <div class="service-image-pair active" data-service="0">
+          <div class="service-img-main">
+            <img src="assets/img/Agency Artifact Images/TERRITORY/park/Shriners Hospital/Shriners_020_NilsTimm-1.jpg" alt="Shriners Hospital">
+          </div>
+          <div class="service-img-secondary">
+            <img src="assets/img/Agency Artifact Images/TERRITORY/masterplan/Connecting Compton/connecting_compton_1.jpg" alt="Connecting Compton">
+          </div>
+        </div>
+        <!-- Habitat images -->
+        <div class="service-image-pair" data-service="1">
+          <div class="service-img-main">
+            <img src="assets/img/Agency Artifact Images/HABITAT/residential/Isla Intersections/aerial_new.jpg" alt="Isla Intersections">
+          </div>
+          <div class="service-img-secondary">
+            <img src="assets/img/Atelier Galileo Images/HABITAT/Z HOTEL/Aerial.jpg" alt="Z Hotel">
+          </div>
+        </div>
+        <!-- Atmosphere images -->
+        <div class="service-image-pair" data-service="2">
+          <div class="service-img-main">
+            <img src="assets/img/Atelier Galileo Images/ATMOSPHERE/CAFE BOULUD/CAFE_BOULUD_BH_HD_02.jpg" alt="Cafe Boulud">
+          </div>
+          <div class="service-img-secondary">
+            <img src="assets/img/Atelier Galileo Images/ATMOSPHERE/SUNSET VILLA/HIGH RES/Exterior.jpg" alt="Sunset Villa">
+          </div>
+        </div>
+        <!-- Artifact images -->
+        <div class="service-image-pair" data-service="3">
+          <div class="service-img-main">
+            <img src="assets/img/Agency Artifact Images/ARTIFACT/experience/1 October Memorial/1OM_MODEL_06_IG.jpg" alt="1 October Memorial">
+          </div>
+          <div class="service-img-secondary">
+            <img src="assets/img/Agency Artifact Images/ARTIFACT/experience/Maison Hermes/hermes_1.jpg" alt="Maison Hermes">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     NEWS — z-index: 6
+══════════════════════════════════════════════ -->
+<section class="news-section" data-nav-theme="light">
+  <div class="news-inner">
+    <div class="news-header">
+      <h2 class="news-title">News</h2>
+      <a href="#" class="news-view-all">&rarr; View All</a>
+    </div>
+
+    <div class="news-grid">
+
+      <a href="#" class="news-card">
+        <div class="news-card-img">
+          <img src="assets/img/Atelier Galileo Images/ATMOSPHERE/MUSE/COMPLETED-01.jpg" alt="Muse Project">
+        </div>
+        <div class="news-card-meta">
+          <span>Studio</span><span>Apr 2, 2024</span>
+        </div>
+        <h3 class="news-card-title">Meet the Visionary Behind Form/Ground</h3>
+      </a>
+
+      <a href="#" class="news-card news-card--tall">
+        <div class="news-card-img">
+          <img src="assets/img/Atelier Galileo Images/ATMOSPHERE/CAFE BOULUD/CAFE_BOULUD_BH_HD_03.jpg" alt="Cafe Boulud">
+        </div>
+        <div class="news-card-meta">
+          <span>Award</span><span>Jan 5, 2024</span>
+        </div>
+        <h3 class="news-card-title">Form/Ground Nominated as Top 3 Architecture Bureau in Germany</h3>
+      </a>
+
+      <a href="#" class="news-card">
+        <div class="news-card-img">
+          <img src="assets/img/Atelier Galileo Images/ATMOSPHERE/SUNSET VILLA/HIGH RES/Exterior.jpg" alt="Sunset Villa">
+        </div>
+        <div class="news-card-meta">
+          <span>News</span><span>Dec 23, 2023</span>
+        </div>
+        <h3 class="news-card-title">Latest Commercial Design by Form/Ground</h3>
+      </a>
+
+      <a href="#" class="news-card">
+        <div class="news-card-img">
+          <img src="assets/img/Atelier Galileo Images/ATMOSPHERE/ROYAL FROMENTIN/Lobby_FINAL.jpg" alt="Royal Fromentin">
+        </div>
+        <div class="news-card-meta">
+          <span>Studio</span><span>Nov 10, 2023</span>
+        </div>
+        <h3 class="news-card-title">How We Developed Our Work Culture</h3>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CONTACT CTA — z-index: 7
+══════════════════════════════════════════════ -->
+<section class="cta-section" data-nav-theme="light">
+  <div class="cta-inner">
+    <div class="cta-image cta-image--left reveal">
+      <img src="assets/img/Atelier Galileo Images/ATMOSPHERE/ROYAL FROMENTIN/Lobby_FINAL.jpg" alt="Royal Fromentin">
+    </div>
+    <div class="cta-content reveal">
+      <h2 class="cta-heading">Ready to Transform<br>Your Space?</h2>
+      <p class="cta-body">Reach out to start a conversation about your vision. From landscape to interior, from masterplan to object — every project begins with a question.</p>
+      <a href="mailto:info@formground.com" class="cta-link"><span>&rarr;</span> Get In Touch</a>
+    </div>
+    <div class="cta-image cta-image--right reveal">
+      <img src="assets/img/Agency Artifact Images/ATMOSPHERE/The Outdoor Office/2.+Courtyard+02.jpg" alt="The Outdoor Office">
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER — z-index: 8
+══════════════════════════════════════════════ -->
+<footer class="footer" data-nav-theme="dark">
+  <div class="footer-top">
+    <nav class="footer-nav-links reveal-stagger">
+      <a href="about/">About</a>
+      <a href="territory/">Projects</a>
+      <a href="#">News</a>
+      <a href="mailto:info@formground.com">Contact</a>
+    </nav>
+    <div class="footer-contact reveal">
+      <div class="footer-contact-title">Los Angeles</div>
+      <p>123 Address Street<br>Los Angeles, CA 90001</p>
+      <a href="tel:+13100000000">+1 (310) 000-0000</a>
+    </div>
+    <div class="footer-contact reveal">
+      <div class="footer-contact-title">Paris</div>
+      <p>TBD Address<br>Paris, France</p>
+      <a href="mailto:info@formground.com">info@formground.com</a>
+    </div>
+  </div>
+
+  <div class="footer-newsletter">
+    <label>Subscribe to Our Newsletter</label>
+    <input type="email" placeholder="email">
+    <button type="button"><span>&rarr;</span> Submit</button>
+  </div>
+
+  <div class="footer-wordmark">
+    FORM <span class="plus">+</span> GROUND
+  </div>
+
+  <div class="footer-copy">&copy; 2025 Form + Ground. All Rights Reserved.</div>
+</footer>
+
+</div><!-- .scroll-wrapper -->
+
+<!-- ══════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════ -->
+<script>
+// ═══════════════════════════════════════════════
+// VIRTUAL-SCROLL ENGINE
+//
+// Architecture:
+//   • Body is tall (content × multiplier) for the native scrollbar.
+//   • A position:fixed wrapper holds ALL visual content.
+//   • ONE lerped translateY on the wrapper = zero inter-element drift.
+//   • Hero, gallery-sticky, and project cards are pinned at viewport
+//     top via JS counter-transforms (replacing CSS sticky).
+//   • Scroll multiplier slows everything down (2:1 ratio).
+//
+// No scroll-snap. No scrollbar hijacking. Native scroll works normally.
+// ═══════════════════════════════════════════════
+
+// ─── Cursor ────────────────────────────────
+const cursor = document.getElementById('cursorCross');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+});
+
+// ─── DOM refs ──────────────────────────────
+const wrapper        = document.getElementById('scrollWrapper');
+const nav            = document.getElementById('mainNav');
+const heroEl         = document.querySelector('.hero');
+const aboutEl        = document.getElementById('about');
+const galleryEl      = document.getElementById('gallerySection');
+const galleryStickyEl = document.querySelector('.gallery-sticky');
+const scatterImgs    = document.querySelectorAll('.gallery-img');
+const projectsEl     = document.getElementById('projectsSection');
+const projectCards   = document.querySelectorAll('.project-sticky');
+
+// ─── Tuning constants ─────────────────────
+const NAV_H    = 64;
+const LERP     = 0.08;   // lower = heavier inertia (0.05–0.12)
+const SCROLL_M = 1.25;   // body is 1.25× content → 1.25:1 scroll-to-visual ratio
+
+// ─── State ─────────────────────────────────
+let smoothScroll = 0;
+let vh = window.innerHeight;
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+// ─── Layout measurements ──────────────────
+// Uses offsetTop (unaffected by transforms) so we never
+// need to clear transforms or cause a visual flash.
+let M = {};
+
+function measure() {
+  vh = window.innerHeight;
+  M.contentH = wrapper.scrollHeight;
+
+  // Hero
+  M.heroTop = heroEl.offsetTop;
+
+  // About (scatter starts when about top hits viewport top)
+  if (aboutEl) {
+    M.aboutTop = aboutEl.offsetTop;
+  }
+
+  // Gallery
+  if (galleryEl) {
+    M.galleryTop = galleryEl.offsetTop;
+    M.galleryH   = galleryEl.offsetHeight;
+  }
+
+  // Projects
+  if (projectsEl) {
+    M.projTop = projectsEl.offsetTop;
+    M.projH   = projectsEl.offsetHeight;
+    M.cardTops = Array.from(projectCards).map(
+      c => projectsEl.offsetTop + c.offsetTop
+    );
+  }
+
+  // Set body height for the scrollbar.
+  // Formula: M × (contentH − vh) + vh  →  so scrollY / M maps cleanly.
+  document.body.style.height =
+    (SCROLL_M * (M.contentH - vh) + vh) + 'px';
+}
+
+measure();
+window.addEventListener('resize', measure, { passive: true });
+
+// ─── Main loop ─────────────────────────────
+const SNAP_ZONE = 60;       // px range before snap point
+const SNAP_STRENGTH = 0.60; // 0 = no pull, 1 = hard snap
+const DWELL_ZONE = 40;      // px of resistance past snap point
+const DWELL_STRENGTH = 0.85; // how hard it resists moving past
+
+function tick() {
+  // Map raw scroll to visual range, then lerp
+  const target = window.scrollY / SCROLL_M;
+  smoothScroll = lerp(smoothScroll, target, LERP);
+  if (Math.abs(smoothScroll - target) < 0.5) smoothScroll = target;
+
+  // Snap + dwell at gallery→projects boundary
+  if (M.galleryTop) {
+    const dist = smoothScroll - M.galleryTop;
+    if (dist < 0 && dist > -SNAP_ZONE) {
+      // Approaching: pull toward snap point
+      const pull = (1 - Math.abs(dist) / SNAP_ZONE) * SNAP_STRENGTH;
+      smoothScroll = smoothScroll - dist * pull;
+    } else if (dist >= 0 && dist < DWELL_ZONE) {
+      // Past snap point: resist forward motion, hold briefly
+      const resist = (1 - dist / DWELL_ZONE) * DWELL_STRENGTH;
+      smoothScroll = smoothScroll - dist * resist;
+    }
+  }
+
+  // ── 1. Move the whole page ─────────────
+  wrapper.style.transform = `translateY(${-smoothScroll}px)`;
+
+  // ── 2. Hero pin (counter-transform) ────
+  // Hero stays at viewport top; higher-z sections cover it.
+  heroEl.style.transform = `translateY(${smoothScroll}px)`;
+
+  // ── 3. Gallery pin (counter-transform) ─
+  // Gallery stays at viewport top; projects (z-index: 4) slide over it.
+  if (galleryEl && galleryStickyEl && smoothScroll >= M.galleryTop) {
+    galleryStickyEl.style.transform =
+      `translateY(${smoothScroll - M.galleryTop}px)`;
+  } else if (galleryStickyEl) {
+    galleryStickyEl.style.transform = '';
+  }
+
+  // ── 4. Project card stacking ───────────
+  if (projectsEl && M.cardTops) {
+    const sectionEnd = M.projTop + M.projH;
+    projectCards.forEach((card, i) => {
+      const top = M.cardTops[i];
+      if (smoothScroll >= top) {
+        // Pin at viewport top; cap so it unsticks when section exits
+        const maxPin = sectionEnd - vh - top;
+        const pin = Math.min(smoothScroll - top, Math.max(0, maxPin));
+        card.style.transform = `translateY(${pin}px)`;
+      } else {
+        card.style.transform = '';
+      }
+    });
+  }
+
+  // ── 5. Gallery scatter ─────────────────
+  updateScatter();
+
+  // ── 6. Nav theme ───────────────────────
+  updateNavTheme();
+
+  requestAnimationFrame(tick);
+}
+
+// ─── Gallery scatter ──────────────────────
+// Starts when about section top hits viewport top, so images
+// are already mid-scatter when the gallery scrolls into view.
+// Ends when the projects section first appears at viewport bottom.
+function updateScatter() {
+  if (!galleryEl) return;
+  const scatterStart = M.aboutTop || M.galleryTop;
+  const scatterEnd   = M.galleryTop;
+  const range = scatterEnd - scatterStart;
+  if (range <= 0) return;
+
+  const progress = Math.max(0, Math.min(1,
+    (smoothScroll - scatterStart) / range
+  ));
+
+  scatterImgs.forEach(img => {
+    const sx = parseFloat(img.dataset.scatterX) || 0;
+    const sy = parseFloat(img.dataset.scatterY) || 0;
+    const x  = sx * (1 - progress);
+    const y  = sy * (1 - progress);
+    const s  = 0.72 + 0.28 * progress;
+    img.style.transform =
+      `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`;
+  });
+}
+
+// ─── Nav color inversion ──────────────────
+// elementsFromPoint returns the topmost element at the nav bar,
+// correctly accounting for z-index, transforms, and stacking.
+function updateNavTheme() {
+  const els = document.elementsFromPoint(window.innerWidth / 2, NAV_H + 1);
+  let isDark = true;
+  for (const el of els) {
+    if (el === nav || el.closest('.nav') || el === cursor) continue;
+    const themed = el.closest('[data-nav-theme]');
+    if (themed) {
+      isDark = themed.dataset.navTheme === 'dark';
+      break;
+    }
+  }
+  nav.classList.toggle('nav--light', isDark);
+  nav.classList.toggle('nav--dark', !isDark);
+}
+
+// ─── Scroll reveal (IO-based) ─────────────
+const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+revealEls.forEach(el => revealObs.observe(el));
+
+requestAnimationFrame(() => {
+  revealEls.forEach(el => {
+    if (el.getBoundingClientRect().top < vh) el.classList.add('visible');
+  });
+});
+
+// ─── Services interaction ──────────────────
+const serviceItems = document.querySelectorAll('.service-item');
+const imagePairs   = document.querySelectorAll('.service-image-pair');
+
+serviceItems.forEach(item => {
+  item.addEventListener('mouseenter', () => {
+    const idx = item.dataset.service;
+    serviceItems.forEach(s => s.classList.remove('active'));
+    imagePairs.forEach(p => p.classList.remove('active'));
+    item.classList.add('active');
+    document.querySelector(`.service-image-pair[data-service="${idx}"]`)
+      .classList.add('active');
+  });
+});
+
+// ─── Start ─────────────────────────────────
+requestAnimationFrame(tick);
+</script>
+
+</body>
+</html>
